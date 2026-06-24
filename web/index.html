@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Smart Hospital Portal</title>
+    <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+    <div class="page-shell">
+        <header class="hero">
+            <div>
+                <h1>Smart Hospital Portal</h1>
+                <p>Fast web frontend with a C++ backend for patients, doctors, appointments and billing.</p>
+            </div>
+            <div class="hero-badge">Live C++ Backend</div>
+        </header>
+
+        <nav class="tabs">
+            <button class="tab-button active" data-panel="patients">Patients</button>
+            <button class="tab-button" data-panel="doctors">Doctors</button>
+            <button class="tab-button" data-panel="appointments">Appointments</button>
+            <button class="tab-button" data-panel="billing">Billing</button>
+            <button class="tab-button" data-panel="reports">Reports</button>
+            <button class="tab-button" data-panel="oopConcepts">🧠 OOP Concepts</button>
+        </nav>
+
+        <main>
+            <section id="patients" class="panel active">
+                <div class="panel-grid">
+                    <div class="panel-card">
+                        <h2>New patient</h2>
+                        <form id="patient-form">
+                            <div class="field-group"><label>ID</label><input type="number" name="id" required /></div>
+                            <div class="field-group"><label>Name</label><input type="text" name="name" required /></div>
+                            <div class="field-group"><label>Age</label><input type="number" name="age" required /></div>
+                            <div class="field-group"><label>Gender</label><input type="text" name="gender" required /></div>
+                            <div class="field-group"><label>Contact</label><input type="text" name="contact" required /></div>
+                            <div class="field-group"><label>Disease</label><input type="text" name="disease" required /></div>
+                            <div class="field-group"><label>Doctor ID</label><input type="number" name="assignedDoctorId" required /></div>
+                            <button type="submit">Add Patient</button>
+                        </form>
+                    </div>
+                    <div class="panel-card">
+                        <h2>Patient list</h2>
+                        <div id="patient-list" class="list"></div>
+                    </div>
+                </div>
+            </section>
+
+            <section id="doctors" class="panel">
+                <div class="panel-grid">
+                    <div class="panel-card">
+                        <h2>New doctor</h2>
+                        <form id="doctor-form">
+                            <div class="field-group"><label>ID</label><input type="number" name="id" required /></div>
+                            <div class="field-group"><label>Name</label><input type="text" name="name" required /></div>
+                            <div class="field-group"><label>Specialization</label><input type="text" name="specialization" required /></div>
+                            <div class="field-group"><label>Experience</label><input type="number" name="experience" required /></div>
+                            <div class="field-group"><label>Availability</label><input type="text" name="availability" required /></div>
+                            <div class="field-group"><label>Age</label><input type="number" name="age" required /></div>
+                            <div class="field-group"><label>Gender</label><input type="text" name="gender" required /></div>
+                            <div class="field-group"><label>Contact</label><input type="text" name="contact" required /></div>
+                            <button type="submit">Add Doctor</button>
+                        </form>
+                    </div>
+                    <div class="panel-card">
+                        <h2>Doctor list</h2>
+                        <div id="doctor-list" class="list"></div>
+                    </div>
+                </div>
+            </section>
+
+            <section id="appointments" class="panel">
+                <div class="panel-grid">
+                    <div class="panel-card">
+                        <h2>Book appointment</h2>
+                        <form id="appointment-form">
+                            <div class="field-group"><label>ID</label><input type="number" name="id" required /></div>
+                            <div class="field-group"><label>Patient ID</label><input type="number" name="patientId" required /></div>
+                            <div class="field-group"><label>Doctor ID</label><input type="number" name="doctorId" required /></div>
+                            <div class="field-group"><label>Date & time</label><input type="text" name="dateTime" placeholder="2026-06-24 14:00" required /></div>
+                            <button type="submit">Book</button>
+                        </form>
+                    </div>
+                    <div class="panel-card">
+                        <h2>Appointment list</h2>
+                        <div id="appointment-list" class="list"></div>
+                    </div>
+                </div>
+            </section>
+
+            <section id="billing" class="panel">
+                <div class="panel-grid">
+                    <div class="panel-card">
+                        <h2>Create bill</h2>
+                        <form id="bill-form">
+                            <div class="field-group"><label>ID</label><input type="number" name="id" required /></div>
+                            <div class="field-group"><label>Patient ID</label><input type="number" name="patientId" required /></div>
+                            <div class="field-group"><label>Consultation</label><input type="number" name="consultation" step="0.01" required /></div>
+                            <div class="field-group"><label>Medicine</label><input type="number" name="medicine" step="0.01" required /></div>
+                            <div class="field-group"><label>Lab</label><input type="number" name="lab" step="0.01" required /></div>
+                            <button type="submit">Generate bill</button>
+                        </form>
+                    </div>
+                    <div class="panel-card">
+                        <h2>Billing history</h2>
+                        <div id="bill-list" class="list"></div>
+                    </div>
+                </div>
+            </section>
+
+            <section id="reports" class="panel">
+                <div class="panel-card report-card">
+                    <h2>Live summary</h2>
+                    <div id="report-output" class="report-grid"></div>
+                    <button id="refresh-reports">Refresh Report</button>
+                </div>
+            </section>
+
+        </main>
+    </div>
+    <script src="app.js"></script>
+</body>
+</html>
